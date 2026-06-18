@@ -4,10 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ilyas Abdi - Full-Stack Web Developer CV</title>
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- html2pdf library (client-side PDF generation) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
   <style>
     * {
       margin: 0;
@@ -16,13 +24,76 @@
     }
 
     body {
-      background: #0d1b2a;
+      background: linear-gradient(135deg, #0b1a2e 0%, #132b3f 50%, #0d1b2a 100%);
+      min-height: 100vh;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
-      min-height: 100vh;
       font-family: 'Inter', sans-serif;
-      padding: 24px;
+      padding: 30px 20px;
+    }
+
+    /* ===== TOOLBAR ===== */
+    .toolbar {
+      width: 210mm;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      border: none;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(13, 148, 136, 0.35);
+      transition: all 0.25s ease;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(13, 148, 136, 0.5);
+    }
+
+    .btn-download:active {
+      transform: translateY(0);
+    }
+
+    .btn-download i {
+      font-size: 15px;
+    }
+
+    .btn-download:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ===== SLIDE ANIMATION ===== */
+    @keyframes slideUpFade {
+      0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .cv-wrapper {
+      animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* ===== A4 PAGE ===== */
@@ -32,8 +103,8 @@
       max-height: 297mm;
       overflow: hidden;
       background: linear-gradient(145deg, #0d9488 0%, #0f766e 30%, #0b5e57 60%, #0a4d47 100%);
-      border-radius: 12px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
       padding: 10mm 9mm;
       position: relative;
       display: flex;
@@ -41,15 +112,15 @@
       color: #ffffff;
     }
 
-    /* subtle pattern overlay */
+    /* subtle light overlay */
     .cv-page::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.04) 0%, transparent 60%),
-                  radial-gradient(circle at 80% 70%, rgba(255,255,255,0.03) 0%, transparent 50%);
+      background: radial-gradient(circle at 18% 25%, rgba(255,255,255,0.05) 0%, transparent 55%),
+                  radial-gradient(circle at 82% 75%, rgba(255,255,255,0.03) 0%, transparent 45%);
       pointer-events: none;
-      border-radius: 12px;
+      border-radius: 10px;
     }
 
     /* ===== HEADER ===== */
@@ -57,7 +128,7 @@
       display: flex;
       align-items: center;
       gap: 6mm;
-      margin-bottom: 5mm;
+      margin-bottom: 4.5mm;
       position: relative;
       z-index: 1;
     }
@@ -69,8 +140,8 @@
       overflow: hidden;
       flex-shrink: 0;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      border: 2px solid rgba(255, 255, 255, 0.2);
-      background: #ffffff15;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      background: #ffffff10;
     }
 
     .photo-frame img {
@@ -80,28 +151,24 @@
       display: block;
     }
 
-    .header-text {
-      flex: 1;
-    }
-
     .header-text h1 {
       font-size: 8.5mm;
       font-weight: 700;
-      letter-spacing: -0.5px;
-      line-height: 1.1;
+      letter-spacing: -0.6px;
+      line-height: 1.05;
       color: #ffffff;
-      margin-bottom: 1.5mm;
+      margin-bottom: 1.8mm;
     }
 
     .header-text .title {
-      font-size: 3.6mm;
+      font-size: 3.4mm;
       font-weight: 500;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.8);
       background: rgba(255, 255, 255, 0.08);
       display: inline-block;
-      padding: 1mm 3mm;
+      padding: 1mm 3.5mm;
       border-radius: 4px;
     }
 
@@ -109,7 +176,7 @@
     .contact-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 2.5mm 4mm;
+      gap: 2mm 4mm;
       margin-bottom: 4.5mm;
       background: rgba(255, 255, 255, 0.07);
       backdrop-filter: blur(4px);
@@ -124,22 +191,23 @@
       display: flex;
       align-items: center;
       gap: 1.8mm;
-      font-size: 2.6mm;
+      font-size: 2.5mm;
       font-weight: 400;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
     }
 
     .contact-item i {
-      width: 3.2mm;
-      font-size: 2.8mm;
-      color: rgba(255, 255, 255, 0.7);
+      width: 3mm;
+      font-size: 2.7mm;
+      color: rgba(255, 255, 255, 0.65);
       text-align: center;
     }
 
     .contact-item a {
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
       text-decoration: none;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      transition: border-color 0.2s;
     }
 
     .contact-item a:hover {
@@ -180,41 +248,41 @@
     }
 
     .card-title {
-      font-size: 3mm;
+      font-size: 2.9mm;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 1.4px;
+      color: rgba(255, 255, 255, 0.88);
       margin-bottom: 2.5mm;
       padding-bottom: 1mm;
-      border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.1);
       display: flex;
       align-items: center;
       gap: 2mm;
     }
 
     .card-title i {
-      font-size: 2.8mm;
-      opacity: 0.7;
+      font-size: 2.7mm;
+      opacity: 0.65;
     }
 
     /* ===== SKILL BADGES ===== */
     .skills-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.8mm;
+      gap: 1.6mm;
     }
 
     .skill-badge {
       background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
-      font-size: 2.2mm;
+      font-size: 2.15mm;
       font-weight: 400;
-      padding: 1.2mm 2.8mm;
+      padding: 1.2mm 2.6mm;
       border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: none;
-      letter-spacing: 0.2px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      letter-spacing: 0.15px;
+      line-height: 1.3;
     }
 
     /* ===== LANGUAGES ===== */
@@ -224,7 +292,7 @@
       align-items: center;
       font-size: 2.5mm;
       padding: 1.2mm 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
     }
 
     .lang-item:last-child {
@@ -236,9 +304,9 @@
     }
 
     .lang-level {
-      font-size: 2.2mm;
-      color: rgba(255, 255, 255, 0.6);
-      background: rgba(255, 255, 255, 0.08);
+      font-size: 2.15mm;
+      color: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.07);
       padding: 0.5mm 2mm;
       border-radius: 10px;
     }
@@ -247,10 +315,10 @@
     .project-item {
       font-size: 2.5mm;
       padding: 1.5mm 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
       display: flex;
       align-items: center;
-      gap: 2mm;
+      gap: 2.2mm;
     }
 
     .project-item:last-child {
@@ -258,9 +326,9 @@
     }
 
     .project-item i {
-      font-size: 2.4mm;
-      color: rgba(255, 255, 255, 0.5);
-      width: 3mm;
+      font-size: 2.2mm;
+      color: rgba(255, 255, 255, 0.45);
+      width: 2.8mm;
     }
 
     .project-item span {
@@ -269,13 +337,13 @@
 
     /* ===== SUMMARY ===== */
     .summary-text {
-      font-size: 2.6mm;
-      line-height: 1.55;
+      font-size: 2.55mm;
+      line-height: 1.6;
       color: rgba(255, 255, 255, 0.85);
       font-weight: 300;
     }
 
-    /* ===== PRINT / PDF STYLES ===== */
+    /* ===== PRINT / PDF OVERRIDES ===== */
     @media print {
       body {
         background: #ffffff;
@@ -283,6 +351,14 @@
         margin: 0;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .cv-wrapper {
+        animation: none !important;
       }
 
       .cv-page {
@@ -296,16 +372,8 @@
         print-color-adjust: exact !important;
       }
 
-      .card {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      .contact-row {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
+      .card,
+      .contact-row,
       .skill-badge {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
@@ -316,125 +384,151 @@
       size: A4;
       margin: 0;
     }
+
+    /* ===== RESPONSIVE HELPER ===== */
+    @media screen and (max-width: 800px) {
+      .toolbar {
+        width: 100%;
+        justify-content: center;
+      }
+      .cv-page {
+        width: 100%;
+        min-height: auto;
+        max-height: none;
+        border-radius: 8px;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <div class="cv-page">
+  <!-- ===== TOOLBAR WITH DOWNLOAD BUTTON ===== -->
+  <div class="toolbar">
+    <button class="btn-download" id="downloadBtn">
+      <i class="fas fa-file-pdf"></i> Download PDF
+    </button>
+  </div>
 
-    <!-- ===== HEADER ===== -->
-    <div class="header">
-      <div class="photo-frame">
-        <!-- ⬇ REPLACE this src with your uploaded photo URL ⬇ -->
-        <img src="https://i.ibb.co/LdWyg1p0/IMG-20260610-041740-481.webp" alt="Ilyas Abdi" />
-      </div>
-      <div class="header-text">
-        <h1>Ilyas Abdi</h1>
-        <div class="title">Full-Stack Web Developer</div>
-      </div>
-    </div>
+  <!-- ===== CV WRAPPER (animated on load) ===== -->
+  <div class="cv-wrapper" id="cvWrapper">
 
-    <!-- ===== CONTACT ROW ===== -->
-    <div class="contact-row">
-      <div class="contact-item">
-        <i class="fas fa-envelope"></i>
-        <a href="mailto:mrilyasabdi@gmail.com">mrilyasabdi@gmail.com</a>
-      </div>
-      <div class="contact-item">
-        <i class="fas fa-phone-alt"></i>
-        <a href="tel:+252682390000">+252 68 239 0000</a>
-      </div>
-      <div class="contact-item">
-        <i class="fas fa-location-dot"></i>
-        Mogadishu, Somalia
-      </div>
-      <div class="contact-item">
-        <i class="fas fa-globe"></i>
-        <a href="https://github.com/mr-ilyasabdi" target="_blank">GitHub Portfolio</a>
-      </div>
-    </div>
+    <div class="cv-page" id="cvPage">
 
-    <!-- ===== MAIN GRID ===== -->
-    <div class="main-grid">
+      <!-- ===== HEADER ===== -->
+      <div class="header">
+        <div class="photo-frame">
+          <!-- ⬇ REPLACE this src with your actual uploaded photo URL ⬇ -->
+          <img src="https://i.ibb.co/LdWyg1p0/IMG-20260610-041740-481.webp" alt="Ilyas Abdi" />
+        </div>
+        <div class="header-text">
+          <h1>Ilyas Abdi</h1>
+          <div class="title">Full-Stack Web Developer</div>
+        </div>
+      </div>
 
-      <!-- LEFT COLUMN -->
-      <div class="left-col">
+      <!-- ===== CONTACT ROW ===== -->
+      <div class="contact-row">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:mrilyasabdi@gmail.com">mrilyasabdi@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone-alt"></i>
+          <a href="tel:+252682390000">+252 68 239 0000</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-location-dot"></i>
+          Mogadishu, Somalia
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-globe"></i>
+          <a href="https://github.com/mr-ilyasabdi" target="_blank">GitHub Portfolio</a>
+        </div>
+      </div>
 
-        <!-- Core Expertise -->
-        <div class="card">
-          <div class="card-title">
-            <i class="fas fa-code"></i> Core Expertise
+      <!-- ===== MAIN GRID ===== -->
+      <div class="main-grid">
+
+        <!-- LEFT COLUMN -->
+        <div class="left-col">
+
+          <!-- Core Expertise -->
+          <div class="card">
+            <div class="card-title">
+              <i class="fas fa-code"></i> Core Expertise
+            </div>
+            <div class="skills-grid">
+              <span class="skill-badge">Web Development</span>
+              <span class="skill-badge">React.js</span>
+              <span class="skill-badge">TypeScript</span>
+              <span class="skill-badge">JavaScript (ES6+)</span>
+              <span class="skill-badge">Tailwind CSS</span>
+              <span class="skill-badge">Node.js</span>
+              <span class="skill-badge">Express.js</span>
+              <span class="skill-badge">Next.js</span>
+              <span class="skill-badge">Git &amp; GitHub</span>
+              <span class="skill-badge">RESTful APIs</span>
+              <span class="skill-badge">MySQL</span>
+              <span class="skill-badge">MongoDB</span>
+              <span class="skill-badge">Responsive Design</span>
+              <span class="skill-badge">Firebase</span>
+              <span class="skill-badge">UI/UX Design</span>
+            </div>
           </div>
-          <div class="skills-grid">
-            <span class="skill-badge">Web Development</span>
-            <span class="skill-badge">React.js</span>
-            <span class="skill-badge">TypeScript</span>
-            <span class="skill-badge">JavaScript (ES6+)</span>
-            <span class="skill-badge">Tailwind CSS</span>
-            <span class="skill-badge">Node.js</span>
-            <span class="skill-badge">Express.js</span>
-            <span class="skill-badge">Next.js</span>
-            <span class="skill-badge">Git &amp; GitHub</span>
-            <span class="skill-badge">RESTful APIs</span>
-            <span class="skill-badge">MySQL</span>
-            <span class="skill-badge">MongoDB</span>
-            <span class="skill-badge">Responsive Design</span>
-            <span class="skill-badge">Firebase</span>
-            <span class="skill-badge">UI/UX Design</span>
+
+          <!-- Languages -->
+          <div class="card">
+            <div class="card-title">
+              <i class="fas fa-language"></i> Languages
+            </div>
+            <div class="lang-item">
+              <span class="lang-name">Somali</span>
+              <span class="lang-level">Native</span>
+            </div>
+            <div class="lang-item">
+              <span class="lang-name">English</span>
+              <span class="lang-level">Professional</span>
+            </div>
           </div>
+
         </div>
 
-        <!-- Languages -->
-        <div class="card">
-          <div class="card-title">
-            <i class="fas fa-language"></i> Languages
-          </div>
-          <div class="lang-item">
-            <span class="lang-name">Somali</span>
-            <span class="lang-level">Native</span>
-          </div>
-          <div class="lang-item">
-            <span class="lang-name">English</span>
-            <span class="lang-level">Professional</span>
-          </div>
-        </div>
+        <!-- RIGHT COLUMN -->
+        <div class="right-col">
 
-      </div>
+          <!-- Professional Summary -->
+          <div class="card" style="flex: 0 0 auto;">
+            <div class="card-title">
+              <i class="fas fa-user"></i> Professional Summary
+            </div>
+            <div class="summary-text">
+              Passionate Full-Stack Web Developer with experience building modern, responsive, and user-friendly web applications using React, Next.js, JavaScript, Firebase, and modern web technologies.
+            </div>
+          </div>
 
-      <!-- RIGHT COLUMN -->
-      <div class="right-col">
+          <!-- Projects -->
+          <div class="card" style="flex: 1;">
+            <div class="card-title">
+              <i class="fas fa-folder-open"></i> Projects
+            </div>
+            <div class="project-item">
+              <i class="fas fa-chevron-right"></i>
+              <span>Portfolio Website</span>
+            </div>
+            <div class="project-item">
+              <i class="fas fa-chevron-right"></i>
+              <span>Authentication System</span>
+            </div>
+            <div class="project-item">
+              <i class="fas fa-chevron-right"></i>
+              <span>Responsive Web Applications</span>
+            </div>
+            <div class="project-item">
+              <i class="fas fa-chevron-right"></i>
+              <span>Firebase Integrated Apps</span>
+            </div>
+          </div>
 
-        <!-- Professional Summary -->
-        <div class="card" style="flex: 0 0 auto;">
-          <div class="card-title">
-            <i class="fas fa-user"></i> Professional Summary
-          </div>
-          <div class="summary-text">
-            Passionate Full-Stack Web Developer with experience building modern, responsive, and user-friendly web applications using React, Next.js, JavaScript, Firebase, and modern web technologies.
-          </div>
-        </div>
-
-        <!-- Projects -->
-        <div class="card" style="flex: 1;">
-          <div class="card-title">
-            <i class="fas fa-folder-open"></i> Projects
-          </div>
-          <div class="project-item">
-            <i class="fas fa-chevron-right"></i>
-            <span>Portfolio Website</span>
-          </div>
-          <div class="project-item">
-            <i class="fas fa-chevron-right"></i>
-            <span>Authentication System</span>
-          </div>
-          <div class="project-item">
-            <i class="fas fa-chevron-right"></i>
-            <span>Responsive Web Applications</span>
-          </div>
-          <div class="project-item">
-            <i class="fas fa-chevron-right"></i>
-            <span>Firebase Integrated Apps</span>
-          </div>
         </div>
 
       </div>
@@ -442,6 +536,51 @@
     </div>
 
   </div>
+
+  <!-- ===== PDF DOWNLOAD SCRIPT ===== -->
+  <script>
+    (function() {
+      const downloadBtn = document.getElementById('downloadBtn');
+      const cvElement = document.getElementById('cvPage');
+
+      downloadBtn.addEventListener('click', function() {
+        // Disable button while generating
+        downloadBtn.disabled = true;
+        downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating PDF...';
+
+        const opt = {
+          margin:        [0, 0, 0, 0],
+          filename:      'Ilyas_Abdi_FullStack_Developer_CV.pdf',
+          image:         { type: 'jpeg', quality: 0.98 },
+          html2canvas:   {
+            scale:        3,
+            useCORS:      true,
+            allowTaint:   true,
+            letterRendering: true,
+            backgroundColor: null,
+            logging:      false,
+          },
+          jsPDF:         {
+            unit:         'mm',
+            format:       'a4',
+            orientation:  'portrait',
+            compress:     true,
+          },
+          pagebreak:     { mode: 'avoid-all' }
+        };
+
+        html2pdf().set(opt).from(cvElement).save().then(function() {
+          // Re-enable button
+          downloadBtn.disabled = false;
+          downloadBtn.innerHTML = '<i class="fas fa-file-pdf"></i> Download PDF';
+        }).catch(function(err) {
+          console.error('PDF generation error:', err);
+          downloadBtn.disabled = false;
+          downloadBtn.innerHTML = '<i class="fas fa-file-pdf"></i> Download PDF';
+        });
+      });
+    })();
+  </script>
 
 </body>
 </html>
