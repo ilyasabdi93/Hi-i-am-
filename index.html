@@ -3,825 +3,445 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bulsho Studio — We Are Bulsho</title>
-  <meta name="description" content="Bulsho Studio — designers, engineers and coders driven by exceptional design and craftsmanship." />
-  <meta property="og:title" content="Bulsho Studio" />
-  <meta property="og:description" content="We turn aesthetics into experience." />
-  <meta property="og:type" content="website" />
+  <title>Ilyas Abdi - Full-Stack Web Developer CV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --black:   #080808;
-      --off:     #0f0f0f;
-      --border:  rgba(255,255,255,0.08);
-      --white:   #f5f4f0;
-      --dim:     #6b6b6b;
-      --accent:  #c8f04d;
-      --serif:   'Instrument Serif', Georgia, serif;
-      --sans:    'DM Sans', system-ui, sans-serif;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-    html { scroll-behavior: smooth; font-size: 16px; }
+
     body {
-      background: var(--black);
-      color: var(--white);
-      font-family: var(--sans);
-      font-weight: 300;
-      line-height: 1.6;
-      overflow-x: hidden;
-      cursor: none;
-    }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-    button { cursor: none; font-family: var(--sans); }
-
-    #cursor {
-      position: fixed; top: 0; left: 0; z-index: 9999;
-      width: 10px; height: 10px;
-      background: var(--accent);
-      border-radius: 50%;
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      transition: width 0.25s ease, height 0.25s ease, background 0.25s ease;
-      mix-blend-mode: difference;
-    }
-    #cursor-ring {
-      position: fixed; top: 0; left: 0; z-index: 9998;
-      width: 36px; height: 36px;
-      border: 1px solid rgba(200,240,77,0.5);
-      border-radius: 50%;
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      transition: transform 0.12s ease, width 0.3s ease, height 0.3s ease;
-    }
-    body:has(a:hover) #cursor,
-    body:has(button:hover) #cursor { width: 18px; height: 18px; }
-
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 800;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 2.5rem;
-      height: 64px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(8,8,8,0.85);
-      backdrop-filter: blur(16px);
-    }
-    .nav-logo {
-      font-family: var(--serif);
-      font-size: 1.25rem;
-      letter-spacing: -0.01em;
-    }
-    .nav-right { display: flex; align-items: center; gap: 1.5rem; }
-    .nav-talk {
-      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border: 1px solid var(--border);
-      padding: 8px 18px; border-radius: 100px;
-      transition: background 0.25s, border-color 0.25s, color 0.25s;
-    }
-    .nav-talk:hover { background: var(--accent); border-color: var(--accent); color: #000; }
-    .hamburger {
-      background: none; border: none; color: var(--white);
-      display: flex; flex-direction: column; gap: 5px; padding: 4px;
-    }
-    .hamburger span {
-      display: block; width: 22px; height: 1.5px;
-      background: var(--white); border-radius: 2px;
-      transition: transform 0.3s, opacity 0.3s;
-    }
-    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-
-    .overlay-menu {
-      position: fixed; inset: 0; z-index: 700;
-      background: var(--off);
-      display: flex; flex-direction: column; justify-content: center;
-      padding: 7rem 2.5rem 4rem;
-      opacity: 0; visibility: hidden;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
-    }
-    .overlay-menu.open { opacity: 1; visibility: visible; }
-    .menu-links { list-style: none; display: flex; flex-direction: column; gap: 0; }
-    .menu-link-item {
-      border-top: 1px solid var(--border);
-      overflow: hidden;
-    }
-    .menu-link-item:last-child { border-bottom: 1px solid var(--border); }
-    .menu-link-item a {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1.4rem 0;
-      font-family: var(--serif);
-      font-size: clamp(2.2rem, 6vw, 4.5rem);
-      line-height: 1;
-      transition: color 0.2s;
-    }
-    .menu-link-item a:hover { color: var(--accent); }
-    .menu-thumb {
-      width: 80px; height: 56px; border-radius: 6px;
-      overflow: hidden; flex-shrink: 0;
-      opacity: 0; transform: scale(0.9);
-      transition: opacity 0.3s, transform 0.3s;
-    }
-    .menu-link-item a:hover .menu-thumb { opacity: 1; transform: scale(1); }
-    .thumb-1 { background: linear-gradient(135deg,#1a1a2e,#16213e); }
-    .thumb-2 { background: linear-gradient(135deg,#0f3460,#533483); }
-    .thumb-3 { background: linear-gradient(135deg,#2d6a4f,#1b4332); }
-    .thumb-4 { background: linear-gradient(135deg,#6b2737,#3d0c11); }
-    .menu-footer {
-      margin-top: auto; display: flex; gap: 2rem;
-      font-size: 0.8rem; color: var(--dim);
-    }
-
-    #hero {
+      background: #0d1b2a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       min-height: 100vh;
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 64px 2.5rem 4rem;
-      position: relative; overflow: hidden;
-    }
-    .hero-eyebrow {
-      font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
-      color: var(--dim); margin-bottom: 2rem;
-    }
-    .hero-headline {
-      font-family: var(--serif);
-      font-size: clamp(3.5rem, 9vw, 9rem);
-      line-height: 0.95;
-      letter-spacing: -0.03em;
-      margin-bottom: 3rem;
-      max-width: 14ch;
-    }
-    .hero-headline em { font-style: italic; color: var(--accent); }
-    .hero-bottom {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 2rem; flex-wrap: wrap;
-    }
-    .hero-sub {
-      font-size: clamp(0.95rem, 1.8vw, 1.15rem);
-      color: var(--dim); max-width: 36ch; line-height: 1.5;
-    }
-    .hero-scroll {
-      display: flex; align-items: center; gap: 0.6rem;
-      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim);
-    }
-    .scroll-line {
-      width: 40px; height: 1px; background: var(--dim);
-      animation: scrollLine 2s ease-in-out infinite;
-    }
-    @keyframes scrollLine {
-      0%,100% { transform: scaleX(1); opacity: 1; }
-      50% { transform: scaleX(0.4); opacity: 0.4; }
-    }
-    .hero-bg-text {
-      position: absolute; bottom: -0.15em; left: -0.02em;
-      font-family: var(--serif);
-      font-size: clamp(8rem, 20vw, 22rem);
-      color: rgba(255,255,255,0.025);
-      line-height: 1; pointer-events: none; white-space: nowrap;
-      letter-spacing: -0.04em;
+      font-family: 'Inter', sans-serif;
+      padding: 24px;
     }
 
-    .s-label {
-      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--dim); margin-bottom: 1rem;
-    }
-    .divider { width: 100%; height: 1px; background: var(--border); }
-
-    #who {
-      padding: 8rem 2.5rem;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
-    }
-    .who-text-block { position: sticky; top: 80px; }
-    .who-headline {
-      font-family: var(--serif);
-      font-size: clamp(1.8rem, 3.5vw, 3rem);
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-    }
-    .who-headline .word {
-      display: inline-block;
-      opacity: 0; transform: translateY(20px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-    .who-headline .word.visible { opacity: 1; transform: none; }
-    .who-right { padding-top: 2rem; }
-    .who-body {
-      font-size: 1rem; color: var(--dim); line-height: 1.8; margin-bottom: 3rem;
-    }
-    .img-strip {
-      overflow: hidden; position: relative;
-      height: 200px; border-radius: 8px;
-    }
-    .img-strip-inner {
-      display: flex; gap: 1rem; height: 100%;
-      animation: stripScroll 18s linear infinite;
-      width: max-content;
-    }
-    .strip-img {
-      height: 100%; width: 260px; border-radius: 8px;
-      flex-shrink: 0; overflow: hidden;
-    }
-    .strip-img div { width: 100%; height: 100%; }
-    .si-1 { background: linear-gradient(135deg,#1c1c3a,#2d1b69); }
-    .si-2 { background: linear-gradient(135deg,#0a2a1a,#1a5c3a); }
-    .si-3 { background: linear-gradient(135deg,#2a0a0a,#5c1a1a); }
-    .si-4 { background: linear-gradient(135deg,#1a1a1a,#3a3a3a); }
-    .si-5 { background: linear-gradient(135deg,#0a1a2a,#1a3a5c); }
-    @keyframes stripScroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
+    /* ===== A4 PAGE ===== */
+    .cv-page {
+      width: 210mm;
+      min-height: 297mm;
+      max-height: 297mm;
+      overflow: hidden;
+      background: linear-gradient(145deg, #0d9488 0%, #0f766e 30%, #0b5e57 60%, #0a4d47 100%);
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      padding: 10mm 9mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      color: #ffffff;
     }
 
-    #clients { padding: 8rem 2.5rem; }
-    .clients-para {
-      font-family: var(--serif);
-      font-size: clamp(1.4rem, 3vw, 2.4rem);
-      line-height: 1.4;
-      max-width: 900px;
-      margin-bottom: 5rem;
+    /* subtle pattern overlay */
+    .cv-page::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.04) 0%, transparent 60%),
+                  radial-gradient(circle at 80% 70%, rgba(255,255,255,0.03) 0%, transparent 50%);
+      pointer-events: none;
+      border-radius: 12px;
     }
-    .clients-para .word {
-      display: inline-block;
-      opacity: 0.15;
-      transition: opacity 0.4s ease;
-    }
-    .clients-para .word.lit { opacity: 1; }
-    .logo-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--border);
-      border-left: 1px solid var(--border);
-    }
-    .logo-cell {
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 2.5rem 2rem;
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--serif); font-size: 1.2rem;
-      color: var(--dim);
-      transition: color 0.2s, background 0.2s;
-    }
-    .logo-cell:hover { color: var(--white); background: rgba(255,255,255,0.03); }
 
-    #awards {
-      padding: 8rem 2.5rem;
-      display: flex; flex-direction: column; align-items: center;
-      text-align: center;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: var(--off);
+    /* ===== HEADER ===== */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 6mm;
+      margin-bottom: 5mm;
+      position: relative;
+      z-index: 1;
     }
-    .awards-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin-bottom: 1rem; }
-    .award-number {
-      font-family: var(--serif);
-      font-size: clamp(7rem, 20vw, 18rem);
-      line-height: 0.9;
-      letter-spacing: -0.04em;
-    }
-    .award-number span { color: var(--accent); }
-    .awards-sub { font-size: 0.9rem; color: var(--dim); margin-top: 1.5rem; max-width: 40ch; }
 
-    #tagline { padding: 10rem 2.5rem; text-align: center; }
-    .tagline-text {
-      font-family: var(--serif);
-      font-size: clamp(2rem, 5.5vw, 5.5rem);
+    .photo-frame {
+      width: 34mm;
+      height: 34mm;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      background: #ffffff15;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .header-text {
+      flex: 1;
+    }
+
+    .header-text h1 {
+      font-size: 8.5mm;
+      font-weight: 700;
+      letter-spacing: -0.5px;
       line-height: 1.1;
-      letter-spacing: -0.03em;
-      max-width: 18ch; margin: 0 auto;
+      color: #ffffff;
+      margin-bottom: 1.5mm;
     }
-    .tagline-text em { font-style: italic; color: var(--accent); }
 
-    #services { padding: 8rem 2.5rem; }
-    .services-header {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      margin-bottom: 4rem; gap: 2rem; flex-wrap: wrap;
+    .header-text .title {
+      font-size: 3.6mm;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.08);
+      display: inline-block;
+      padding: 1mm 3mm;
+      border-radius: 4px;
     }
-    .services-title {
-      font-family: var(--serif);
-      font-size: clamp(2rem, 4vw, 3.5rem);
-      letter-spacing: -0.02em;
-    }
-    .services-desc { font-size: 0.9rem; color: var(--dim); max-width: 30ch; line-height: 1.7; }
-    .accordion-item { border-top: 1px solid var(--border); }
-    .accordion-item:last-child { border-bottom: 1px solid var(--border); }
-    .accordion-trigger {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 2rem 0; cursor: none; width: 100%;
-      background: none; border: none; color: var(--white);
-      text-align: left; transition: color 0.2s;
-    }
-    .accordion-trigger:hover { color: var(--accent); }
-    .acc-left { display: flex; align-items: center; gap: 2rem; }
-    .acc-num { font-size: 0.75rem; color: var(--dim); width: 2ch; letter-spacing: 0.05em; }
-    .acc-title {
-      font-family: var(--serif);
-      font-size: clamp(1.5rem, 3vw, 2.5rem);
-      letter-spacing: -0.02em;
-    }
-    .acc-icon {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; font-size: 1rem; color: var(--dim);
-      transition: transform 0.35s, border-color 0.25s, background 0.25s;
-    }
-    .accordion-item.open .acc-icon {
-      transform: rotate(45deg);
-      border-color: var(--accent); background: var(--accent); color: #000;
-    }
-    .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.4,0,0.2,1); }
-    .accordion-item.open .accordion-body { max-height: 600px; }
-    .accordion-inner {
-      padding: 0 0 3rem 4rem;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
-    }
-    .acc-video { border-radius: 10px; overflow: hidden; aspect-ratio: 16/9; background: #111; }
-    .acc-video iframe { width: 100%; height: 100%; border: none; }
-    .acc-service-item {
-      padding: 0.55rem 0; font-size: 0.88rem; color: var(--dim);
-      border-bottom: 1px solid var(--border);
-      transition: color 0.2s, padding-left 0.2s;
-    }
-    .acc-service-item:hover { color: var(--white); padding-left: 0.5rem; }
-    .acc-desc { font-size: 0.9rem; color: var(--dim); line-height: 1.7; margin-bottom: 1.5rem; }
 
-    #testimonials { padding: 8rem 2.5rem; background: var(--off); }
-    .testi-header { margin-bottom: 4rem; }
-    .testi-header-title {
-      font-family: var(--serif);
-      font-size: clamp(1.8rem, 3.5vw, 3rem);
-      letter-spacing: -0.02em; max-width: 26ch; line-height: 1.25;
+    /* ===== CONTACT ROW ===== */
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5mm 4mm;
+      margin-bottom: 4.5mm;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(4px);
+      padding: 2.5mm 4mm;
+      border-radius: 8px;
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
-    .testi-track { overflow: hidden; }
-    .testi-inner { display: flex; gap: 1.5rem; transition: transform 0.6s cubic-bezier(0.4,0,0.2,1); }
-    .testi-card {
-      flex: 0 0 calc((100% - 3rem)/3);
-      border: 1px solid var(--border); border-radius: 12px; padding: 2.5rem;
-      display: flex; flex-direction: column; gap: 1.5rem;
-      background: var(--black); transition: border-color 0.25s;
-    }
-    .testi-card:hover { border-color: rgba(200,240,77,0.25); }
-    .testi-logo { font-family: var(--serif); font-size: 1.1rem; color: var(--dim); padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
-    .testi-quote { font-size: 0.92rem; color: #aaa; line-height: 1.8; flex: 1; }
-    .testi-author-name { font-weight: 500; font-size: 0.9rem; margin-bottom: 0.15rem; }
-    .testi-author-role { font-size: 0.78rem; color: var(--dim); }
-    .testi-controls { display: flex; gap: 0.75rem; margin-top: 2.5rem; }
-    .testi-btn {
-      width: 44px; height: 44px; border-radius: 50%;
-      border: 1px solid var(--border); background: none; color: var(--white);
-      display: flex; align-items: center; justify-content: center; font-size: 1rem;
-      transition: background 0.2s, border-color 0.2s;
-    }
-    .testi-btn:hover { background: var(--accent); border-color: var(--accent); color: #000; }
 
-    footer { padding: 8rem 2.5rem 3rem; border-top: 1px solid var(--border); }
-    .footer-top {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
-      padding-bottom: 6rem; border-bottom: 1px solid var(--border);
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.8mm;
+      font-size: 2.6mm;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.9);
     }
-    .footer-cta-title {
-      font-family: var(--serif);
-      font-size: clamp(3rem, 8vw, 8rem);
-      line-height: 0.95; letter-spacing: -0.04em;
-    }
-    .footer-cta-title em { font-style: italic; color: var(--accent); }
-    .footer-cta-link {
-      display: inline-flex; align-items: center; gap: 0.75rem; margin-top: 2.5rem;
-      font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
-      border-bottom: 1px solid var(--dim); padding-bottom: 4px;
-      transition: color 0.2s, border-color 0.2s;
-    }
-    .footer-cta-link:hover { color: var(--accent); border-color: var(--accent); }
-    .footer-right { padding-top: 1rem; }
-    .footer-contact-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin-bottom: 0.4rem; }
-    .footer-contact-val { font-size: 0.95rem; margin-bottom: 1.5rem; }
-    .footer-socials { display: flex; gap: 1.2rem; flex-wrap: wrap; }
-    .footer-social { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); transition: color 0.2s; }
-    .footer-social:hover { color: var(--accent); }
-    .footer-newsletter { margin-top: 3rem; }
-    .newsletter-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin-bottom: 0.75rem; }
-    .newsletter-form { display: flex; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
-    .newsletter-input {
-      flex: 1; background: none; border: none; outline: none;
-      color: var(--white); font-family: var(--sans); font-size: 0.88rem; padding: 12px 16px;
-    }
-    .newsletter-input::placeholder { color: var(--dim); }
-    .newsletter-btn {
-      background: var(--accent); color: #000; border: none;
-      padding: 12px 20px; font-size: 0.78rem; font-weight: 500;
-      letter-spacing: 0.06em; text-transform: uppercase; transition: opacity 0.2s;
-    }
-    .newsletter-btn:hover { opacity: 0.85; }
-    .footer-bottom {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-top: 2rem; flex-wrap: wrap; gap: 1rem;
-    }
-    .footer-bottom-logo { font-family: var(--serif); font-size: 1rem; }
-    .footer-copy { font-size: 0.75rem; color: var(--dim); }
 
-    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
+    .contact-item i {
+      width: 3.2mm;
+      font-size: 2.8mm;
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+    }
 
-    @media (max-width: 900px) {
-      #who { grid-template-columns: 1fr; gap: 3rem; }
-      .who-text-block { position: static; }
-      .logo-grid { grid-template-columns: repeat(2,1fr); }
-      .accordion-inner { grid-template-columns: 1fr; }
-      .footer-top { grid-template-columns: 1fr; gap: 3rem; }
-      .testi-card { flex: 0 0 calc((100% - 1.5rem)/2); }
+    .contact-item a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
     }
-    @media (max-width: 600px) {
-      nav { padding: 0 1.25rem; }
-      #hero, #who, #clients, #awards, #tagline, #services, #testimonials, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
-      .testi-card { flex: 0 0 100%; }
-      .accordion-inner { padding-left: 0; }
-      body { cursor: auto; }
-      #cursor, #cursor-ring { display: none; }
+
+    .contact-item a:hover {
+      border-color: rgba(255, 255, 255, 0.5);
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+
+    /* ===== TWO-COLUMN LAYOUT ===== */
+    .main-grid {
+      display: flex;
+      gap: 5mm;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .left-col {
+      width: 37%;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5mm;
+    }
+
+    .right-col {
+      width: 63%;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5mm;
+    }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(4px);
+      border-radius: 8px;
+      padding: 3mm 3.5mm;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .card-title {
+      font-size: 3mm;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 2.5mm;
+      padding-bottom: 1mm;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+    }
+
+    .card-title i {
+      font-size: 2.8mm;
+      opacity: 0.7;
+    }
+
+    /* ===== SKILL BADGES ===== */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8mm;
+    }
+
+    .skill-badge {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 2.2mm;
+      font-weight: 400;
+      padding: 1.2mm 2.8mm;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: none;
+      letter-spacing: 0.2px;
+    }
+
+    /* ===== LANGUAGES ===== */
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 2.5mm;
+      padding: 1.2mm 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .lang-item:last-child {
+      border-bottom: none;
+    }
+
+    .lang-name {
+      font-weight: 500;
+    }
+
+    .lang-level {
+      font-size: 2.2mm;
+      color: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.5mm 2mm;
+      border-radius: 10px;
+    }
+
+    /* ===== PROJECTS ===== */
+    .project-item {
+      font-size: 2.5mm;
+      padding: 1.5mm 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+    }
+
+    .project-item:last-child {
+      border-bottom: none;
+    }
+
+    .project-item i {
+      font-size: 2.4mm;
+      color: rgba(255, 255, 255, 0.5);
+      width: 3mm;
+    }
+
+    .project-item span {
+      font-weight: 400;
+    }
+
+    /* ===== SUMMARY ===== */
+    .summary-text {
+      font-size: 2.6mm;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 300;
+    }
+
+    /* ===== PRINT / PDF STYLES ===== */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        margin: 0;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .cv-page {
+        width: 210mm;
+        min-height: 297mm;
+        max-height: 297mm;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 10mm 9mm;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .card {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .contact-row {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .skill-badge {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
     }
   </style>
 </head>
 <body>
 
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
+  <div class="cv-page">
 
-<nav>
-  <a href="#hero" class="nav-logo">Bulsho Studio</a>
-  <div class="nav-right">
-    <a href="#testimonials" class="nav-talk">Let's Talk</a>
-    <button class="hamburger" id="hamburger" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<div class="overlay-menu" id="overlayMenu">
-  <ul class="menu-links">
-    <li class="menu-link-item"><a href="#hero">Home<div class="menu-thumb thumb-1"></div></a></li>
-    <li class="menu-link-item"><a href="#services">Studios<div class="menu-thumb thumb-2"></div></a></li>
-    <li class="menu-link-item"><a href="#awards">Recognition<div class="menu-thumb thumb-3"></div></a></li>
-    <li class="menu-link-item"><a href="#clients">Work<div class="menu-thumb thumb-4"></div></a></li>
-  </ul>
-  <div class="menu-footer">
-    <span>studio@bulsho.com</span>
-    <span>© 2024 Bulsho Studio</span>
-  </div>
-</div>
-
-<section id="hero">
-  <div class="hero-bg-text">Bulsho</div>
-  <div class="hero-eyebrow reveal">Creative Studio — Est. 2024</div>
-  <h1 class="hero-headline reveal reveal-delay-1">We turn <em>aesthetics</em> into experience</h1>
-  <div class="hero-bottom">
-    <p class="hero-sub reveal reveal-delay-2">tech that's light as air — design that hits like gravity</p>
-    <div class="hero-scroll reveal reveal-delay-3"><div class="scroll-line"></div>Scroll</div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="who">
-  <div class="who-text-block">
-    <div class="s-label reveal">Who We Are</div>
-    <h2 class="who-headline" id="whoHeadline">Designers, engineers and coders. Driven by exceptional design and craftsmanship. We're digital natives, dedicated heart and soul to strategic branding.</h2>
-  </div>
-  <div class="who-right">
-    <p class="who-body reveal">We don't just make things look good. We build experiences people remember — digital products that perform as well as they present, for brands that refuse to be ordinary.</p>
-    <div class="img-strip reveal reveal-delay-1">
-      <div class="img-strip-inner">
-        <div class="strip-img"><div class="si-1"></div></div>
-        <div class="strip-img"><div class="si-2"></div></div>
-        <div class="strip-img"><div class="si-3"></div></div>
-        <div class="strip-img"><div class="si-4"></div></div>
-        <div class="strip-img"><div class="si-5"></div></div>
-        <div class="strip-img"><div class="si-1"></div></div>
-        <div class="strip-img"><div class="si-2"></div></div>
-        <div class="strip-img"><div class="si-3"></div></div>
-        <div class="strip-img"><div class="si-4"></div></div>
-        <div class="strip-img"><div class="si-5"></div></div>
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+      <div class="photo-frame">
+        <!-- ⬇ REPLACE this src with your uploaded photo URL ⬇ -->
+        <img src="https://i.ibb.co/LdWyg1p0/IMG-20260610-041740-481.webp" alt="Ilyas Abdi" />
+      </div>
+      <div class="header-text">
+        <h1>Ilyas Abdi</h1>
+        <div class="title">Full-Stack Web Developer</div>
       </div>
     </div>
-  </div>
-</section>
 
-<div class="divider"></div>
+    <!-- ===== CONTACT ROW ===== -->
+    <div class="contact-row">
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <a href="mailto:mrilyasabdi@gmail.com">mrilyasabdi@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-phone-alt"></i>
+        <a href="tel:+252682390000">+252 68 239 0000</a>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-location-dot"></i>
+        Mogadishu, Somalia
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-globe"></i>
+        <a href="https://github.com/mr-ilyasabdi" target="_blank">GitHub Portfolio</a>
+      </div>
+    </div>
 
-<section id="clients">
-  <div class="s-label reveal">Selected Clients</div>
-  <p class="clients-para reveal" id="clientsPara">Here are some brands you'll probably recognize that we've had the pleasure to work with. Cool, right? Now that we've got your attention — we often say the bigger the brand, the less room there is for creative excitement. But fear not, we're a team of enthusiasts who always deliver, no matter the challenge.</p>
-  <div class="logo-grid reveal">
-    <div class="logo-cell">IBM</div>
-    <div class="logo-cell">Delta</div>
-    <div class="logo-cell">McDonald's</div>
-    <div class="logo-cell">Unilever</div>
-    <div class="logo-cell">Clear Street</div>
-    <div class="logo-cell">Nanigator</div>
-    <div class="logo-cell">Calmé</div>
-    <div class="logo-cell">Double Circle</div>
-  </div>
-</section>
+    <!-- ===== MAIN GRID ===== -->
+    <div class="main-grid">
 
-<section id="awards">
-  <div class="awards-label">No. of Awards</div>
-  <div class="award-number" id="awardNum">0<span>.</span></div>
-  <p class="awards-sub">No clients were ever harmed in the making of all this… wait. Yep, not even one. Design is not tequila.</p>
-</section>
+      <!-- LEFT COLUMN -->
+      <div class="left-col">
 
-<section id="tagline">
-  <div class="divider"></div>
-  <p class="tagline-text reveal" style="padding-top:10rem">Design is not <em>tequila.</em> It can't make everyone happy</p>
-</section>
-
-<div class="divider"></div>
-
-<section id="services">
-  <div class="services-header">
-    <h2 class="services-title reveal">What We Do</h2>
-    <p class="services-desc reveal reveal-delay-1">Four disciplines. One relentless standard of craft.</p>
-  </div>
-  <div class="accordion-list">
-    <div class="accordion-item" id="acc-1">
-      <button class="accordion-trigger" data-target="acc-1">
-        <div class="acc-left"><span class="acc-num">1</span><span class="acc-title">Branding</span></div>
-        <div class="acc-icon">+</div>
-      </button>
-      <div class="accordion-body">
-        <div class="accordion-inner">
-          <div>
-            <p class="acc-desc">We craft brand identities that spark recognition and loyalty — from strategy to storytelling.</p>
-            <div class="acc-service-item">Brand architecture</div>
-            <div class="acc-service-item">Brand positioning</div>
-            <div class="acc-service-item">Naming</div>
-            <div class="acc-service-item">Brand strategy</div>
-            <div class="acc-service-item">Brand identity</div>
-            <div class="acc-service-item">Iconography & Illustration</div>
+        <!-- Core Expertise -->
+        <div class="card">
+          <div class="card-title">
+            <i class="fas fa-code"></i> Core Expertise
           </div>
-          <div class="acc-video">
-            <iframe src="https://www.youtube.com/embed/dA0VGEbbw4g?autoplay=1&mute=1&controls=0&loop=1&playlist=dA0VGEbbw4g" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
+          <div class="skills-grid">
+            <span class="skill-badge">Web Development</span>
+            <span class="skill-badge">React.js</span>
+            <span class="skill-badge">TypeScript</span>
+            <span class="skill-badge">JavaScript (ES6+)</span>
+            <span class="skill-badge">Tailwind CSS</span>
+            <span class="skill-badge">Node.js</span>
+            <span class="skill-badge">Express.js</span>
+            <span class="skill-badge">Next.js</span>
+            <span class="skill-badge">Git &amp; GitHub</span>
+            <span class="skill-badge">RESTful APIs</span>
+            <span class="skill-badge">MySQL</span>
+            <span class="skill-badge">MongoDB</span>
+            <span class="skill-badge">Responsive Design</span>
+            <span class="skill-badge">Firebase</span>
+            <span class="skill-badge">UI/UX Design</span>
           </div>
         </div>
-      </div>
-    </div>
-    <div class="accordion-item" id="acc-2">
-      <button class="accordion-trigger" data-target="acc-2">
-        <div class="acc-left"><span class="acc-num">2</span><span class="acc-title">Digital Branding</span></div>
-        <div class="acc-icon">+</div>
-      </button>
-      <div class="accordion-body">
-        <div class="accordion-inner">
-          <div>
-            <p class="acc-desc">We design immersive digital experiences that blend UX, UI, and tech into one seamless journey.</p>
-            <div class="acc-service-item">User Experience</div>
-            <div class="acc-service-item">User Interface</div>
-            <div class="acc-service-item">Prototyping</div>
-            <div class="acc-service-item">Web design</div>
-            <div class="acc-service-item">App design</div>
-            <div class="acc-service-item">Front-end & Back-end</div>
+
+        <!-- Languages -->
+        <div class="card">
+          <div class="card-title">
+            <i class="fas fa-language"></i> Languages
           </div>
-          <div class="acc-video">
-            <iframe src="https://www.youtube.com/embed/lJIrF4YjHfQ?autoplay=1&mute=1&controls=0&loop=1&playlist=lJIrF4YjHfQ" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
+          <div class="lang-item">
+            <span class="lang-name">Somali</span>
+            <span class="lang-level">Native</span>
+          </div>
+          <div class="lang-item">
+            <span class="lang-name">English</span>
+            <span class="lang-level">Professional</span>
           </div>
         </div>
+
       </div>
-    </div>
-    <div class="accordion-item" id="acc-3">
-      <button class="accordion-trigger" data-target="acc-3">
-        <div class="acc-left"><span class="acc-num">3</span><span class="acc-title">Creative Design</span></div>
-        <div class="acc-icon">+</div>
-      </button>
-      <div class="accordion-body">
-        <div class="accordion-inner">
-          <div>
-            <p class="acc-desc">Bold, memorable visuals that move people — from packaging to 3D storytelling.</p>
-            <div class="acc-service-item">Graphic Design</div>
-            <div class="acc-service-item">Illustration</div>
-            <div class="acc-service-item">3D Design</div>
-            <div class="acc-service-item">Packaging</div>
-            <div class="acc-service-item">Editorial</div>
-            <div class="acc-service-item">Print & Collateral</div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="right-col">
+
+        <!-- Professional Summary -->
+        <div class="card" style="flex: 0 0 auto;">
+          <div class="card-title">
+            <i class="fas fa-user"></i> Professional Summary
           </div>
-          <div class="acc-video">
-            <iframe src="https://www.youtube.com/embed/9No-FiEInLA?autoplay=1&mute=1&controls=0&loop=1&playlist=9No-FiEInLA" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
+          <div class="summary-text">
+            Passionate Full-Stack Web Developer with experience building modern, responsive, and user-friendly web applications using React, Next.js, JavaScript, Firebase, and modern web technologies.
           </div>
         </div>
-      </div>
-    </div>
-    <div class="accordion-item" id="acc-4">
-      <button class="accordion-trigger" data-target="acc-4">
-        <div class="acc-left"><span class="acc-num">4</span><span class="acc-title">Motion & Video</span></div>
-        <div class="acc-icon">+</div>
-      </button>
-      <div class="accordion-body">
-        <div class="accordion-inner">
-          <div>
-            <p class="acc-desc">Stories in motion — from cinematic ads to branded animations that stay unforgettable.</p>
-            <div class="acc-service-item">Motion graphics</div>
-            <div class="acc-service-item">2D / 3D Animation</div>
-            <div class="acc-service-item">Explainers</div>
-            <div class="acc-service-item">Advertising</div>
-            <div class="acc-service-item">Brand films</div>
-            <div class="acc-service-item">Social content</div>
+
+        <!-- Projects -->
+        <div class="card" style="flex: 1;">
+          <div class="card-title">
+            <i class="fas fa-folder-open"></i> Projects
           </div>
-          <div class="acc-video">
-            <iframe src="https://www.youtube.com/embed/aqz-KE-bpKQ?autoplay=1&mute=1&controls=0&loop=1&playlist=aqz-KE-bpKQ" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>
+          <div class="project-item">
+            <i class="fas fa-chevron-right"></i>
+            <span>Portfolio Website</span>
+          </div>
+          <div class="project-item">
+            <i class="fas fa-chevron-right"></i>
+            <span>Authentication System</span>
+          </div>
+          <div class="project-item">
+            <i class="fas fa-chevron-right"></i>
+            <span>Responsive Web Applications</span>
+          </div>
+          <div class="project-item">
+            <i class="fas fa-chevron-right"></i>
+            <span>Firebase Integrated Apps</span>
           </div>
         </div>
+
       </div>
+
     </div>
+
   </div>
-</section>
 
-<div class="divider"></div>
-
-<section id="testimonials">
-  <div class="testi-header reveal">
-    <div class="s-label">Testimonials</div>
-    <h2 class="testi-header-title">Paper doesn't crash, and websites don't crease and tear — but receiving words like these always tugs at our heartstrings.</h2>
-  </div>
-  <div class="testi-track">
-    <div class="testi-inner" id="testiInner">
-      <div class="testi-card">
-        <div class="testi-logo">IBM</div>
-        <p class="testi-quote">"I needed a creative agency at the top of design thinking and leading-edge in technical capabilities. Bulsho Studio was a perfect match — a very rare kind of agency that treats clients with respect while bringing their best thinking to meet business needs."</p>
-        <div><div class="testi-author-name">Sophia Martinez</div><div class="testi-author-role">Global Brand Director, IBM</div></div>
-      </div>
-      <div class="testi-card">
-        <div class="testi-logo">Delta</div>
-        <p class="testi-quote">"We needed a partner who understood both innovation and execution. The team translated complex challenges into clear solutions, blending creativity with precision. They didn't just deliver design — they built experiences that continue to resonate with our customers worldwide."</p>
-        <div><div class="testi-author-name">James Carter</div><div class="testi-author-role">VP of Customer Experience, Delta</div></div>
-      </div>
-      <div class="testi-card">
-        <div class="testi-logo">Unilever</div>
-        <p class="testi-quote">"They're not just a creative agency — they're genuine collaborators. Every project felt like a partnership where vision and detail came together seamlessly. Their ability to balance strategic thinking with bold creativity set a new benchmark for us."</p>
-        <div><div class="testi-author-name">Mandlina Covachiu</div><div class="testi-author-role">Global Brand Manager, Unilever</div></div>
-      </div>
-      <div class="testi-card">
-        <div class="testi-logo">McDonald's</div>
-        <p class="testi-quote">"Bulsho Studio brought a freshness to our campaign work that we hadn't seen in years. Their process is rigorous, their creative output is exceptional, and they deliver on time, every time. An agency you can genuinely trust."</p>
-        <div><div class="testi-author-name">Ava Thompson</div><div class="testi-author-role">Head of Marketing, McDonald's</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="testi-controls">
-    <button class="testi-btn" id="testiPrev">←</button>
-    <button class="testi-btn" id="testiNext">→</button>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-top">
-    <div>
-      <h2 class="footer-cta-title">Let's <em>Talk</em></h2>
-      <a href="mailto:studio@bulsho.com" class="footer-cta-link">Start a project →</a>
-    </div>
-    <div class="footer-right">
-      <div class="footer-contacts">
-        <div class="footer-contact-label">General Questions</div>
-        <div class="footer-contact-val">studio@bulsho.com</div>
-        <div class="footer-contact-label">Business Enquiries</div>
-        <div class="footer-contact-val">business@bulsho.com</div>
-      </div>
-      <div class="footer-socials">
-        <a href="#" class="footer-social">Instagram</a>
-        <a href="#" class="footer-social">Facebook</a>
-        <a href="#" class="footer-social">Tumblr</a>
-        <a href="#" class="footer-social">Behance</a>
-        <a href="#" class="footer-social">Dribbble</a>
-      </div>
-      <div class="footer-newsletter">
-        <div class="newsletter-label">Psst. Wanna get Spammed?</div>
-        <div class="newsletter-form">
-          <input type="email" class="newsletter-input" placeholder="Give us your email" />
-          <button class="newsletter-btn">Subscribe</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span class="footer-bottom-logo">Bulsho Studio</span>
-    <span class="footer-copy">© 2024 Bulsho Studio. All rights reserved.</span>
-  </div>
-</footer>
-
-<script>
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursor-ring');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
-  });
-  (function animRing() {
-    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
-    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-    requestAnimationFrame(animRing);
-  })();
-
-  const hamburger = document.getElementById('hamburger');
-  const overlay = document.getElementById('overlayMenu');
-  hamburger.addEventListener('click', () => {
-    const open = overlay.classList.toggle('open');
-    hamburger.classList.toggle('open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-  });
-  overlay.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    overlay.classList.remove('open');
-    hamburger.classList.remove('open');
-    document.body.style.overflow = '';
-  }));
-
-  const revealEls = document.querySelectorAll('.reveal');
-  const revObs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revObs.unobserve(e.target); } });
-  }, { threshold: 0.1 });
-  revealEls.forEach(el => revObs.observe(el));
-
-  const whoHeadline = document.getElementById('whoHeadline');
-  const words = whoHeadline.textContent.trim().split(/\s+/);
-  whoHeadline.innerHTML = words.map((w, i) =>
-    `<span class="word" style="transition-delay:${i * 0.04}s">${w} </span>`
-  ).join('');
-  const whoObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        whoHeadline.querySelectorAll('.word').forEach(w => w.classList.add('visible'));
-        whoObs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.2 });
-  whoObs.observe(whoHeadline);
-
-  const clientsPara = document.getElementById('clientsPara');
-  const cWords = clientsPara.textContent.trim().split(/\s+/);
-  clientsPara.innerHTML = cWords.map(w => `<span class="word">${w} </span>`).join('');
-  const cSpans = clientsPara.querySelectorAll('.word');
-  const lightObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        cSpans.forEach((span, i) => setTimeout(() => span.classList.add('lit'), i * 30));
-        lightObs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.2 });
-  lightObs.observe(clientsPara);
-
-  const awardEl = document.getElementById('awardNum');
-  let counted = false;
-  const awardObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting && !counted) {
-        counted = true;
-        let start = null;
-        const step = ts => {
-          if (!start) start = ts;
-          const p = Math.min((ts - start) / 2200, 1);
-          const ease = 1 - Math.pow(1 - p, 3);
-          awardEl.innerHTML = Math.round(ease * 247) + '<span>.</span>';
-          if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-        awardObs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.4 });
-  awardObs.observe(awardEl);
-
-  document.querySelectorAll('.accordion-trigger').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const item = btn.closest('.accordion-item');
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
-    });
-  });
-
-  const ti = document.getElementById('testiInner');
-  const tcards = ti.querySelectorAll('.testi-card');
-  let tIdx = 0;
-  function getPerView() { return window.innerWidth <= 600 ? 1 : window.innerWidth <= 900 ? 2 : 3; }
-  function goTesti(idx) {
-    const pv = getPerView();
-    tIdx = Math.max(0, Math.min(idx, tcards.length - pv));
-    ti.style.transform = `translateX(-${tIdx * (tcards[0].offsetWidth + 24)}px)`;
-  }
-  document.getElementById('testiPrev').addEventListener('click', () => goTesti(tIdx - 1));
-  document.getElementById('testiNext').addEventListener('click', () => goTesti(tIdx + 1));
-  setInterval(() => goTesti(tIdx + 1 > tcards.length - getPerView() ? 0 : tIdx + 1), 5000);
-  window.addEventListener('resize', () => goTesti(0));
-
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const t = document.querySelector(a.getAttribute('href'));
-      if (t) { e.preventDefault(); window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); }
-    });
-  });
-</script>
 </body>
 </html>
